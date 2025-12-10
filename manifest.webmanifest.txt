@@ -1,0 +1,10 @@
+{
+  "name": "租賃廣告產生器",
+  "short_name": "租賃貼文",
+  "start_url": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": []
+}

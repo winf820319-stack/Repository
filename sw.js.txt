@@ -1,0 +1,15 @@
+// 簡單的 Service Worker，讓網站符合 PWA 條件
+self.addEventListener('install', event => {
+  // 立即啟用新版 SW
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', event => {
+  // 讓 SW 立刻接管所有 clients
+  event.waitUntil(clients.claim());
+});
+
+// 目前不做快取，只是單純轉發請求
+self.addEventListener('fetch', event => {
+  event.respondWith(fetch(event.request));
+});

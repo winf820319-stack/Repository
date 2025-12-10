@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>租賃廣告產生器（最終客製版）</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px;
+      background: #f7f7f7;
+      line-height: 1.6;
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .card-title {
+      font-weight: bold;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+    label {
+      display: block;
+      margin-top: 6px;
+      font-size: 14px;
+    }
+    input {
+      width: 100%;
+      padding: 6px 8px;
+      margin-top: 2px;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+    textarea {
+      width: 100%;
+      min-height: 260px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid #333;
+      cursor: pointer;
+      margin-right: 10px;
+      font-size: 14px;
+    }
+    button.primary {
+      background: #333;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🏠 租賃廣告產生器（客製版）</h1>
+
+<!-- 房源類型 -->
+<div class="card">
+  <div class="card-title">📌 房源類型（必選一項）</div>
+
+  <label><input type="radio" name="rtype" value="空屋出租"> 空屋出租</label>
+  <label><input type="radio" name="rtype" value="社會住宅"> 社會住宅</label>
+  <label><input type="radio" name="rtype" value="一般出租"> 一般出租</label>
+</div>
+
+<!-- 物件資訊 -->
+<div class="card">
+  <div class="card-title">📍 物件資訊</div>
+
+  <label>地點（地址）
+    <input id="location" placeholder="例：中區民族路192號">
+  </label>
+
+  <label>租金
+    <input id="rent" placeholder="例：$9,500">
+  </label>
+
+  <label>管理費
+    <input id="fee" placeholder="例：500 / 含管">
+  </label>
+
+  <label>樓層
+    <input id="floor" placeholder="例：5樓 / 共12樓">
+  </label>
+
+  <label>類型
+    <input id="type" placeholder="例：套房 / 2房1廳">
+  </label>
+
+  <label>電費
+    <input id="electric" placeholder="例：台水台電 / 每度6元">
+  </label>
+
+  <label>可不可寵
+    <input id="pet" placeholder="例：可寵 / 不可寵">
+  </label>
+
+  <label>車位
+    <input id="parking" placeholder="例：無 / 可加租2500">
+  </label>
+</div>
+
+<!-- 設備 -->
+<div class="card">
+  <div class="card-title">🛋 設備（勾選即可）</div>
+
+  <label><input type="checkbox" class="equip" value="電視"> 電視</label>
+  <label><input type="checkbox" class="equip" value="冷氣"> 冷氣</label>
+  <label><input type="checkbox" class="equip" value="冰箱"> 冰箱</label>
+  <label><input type="checkbox" class="equip" value="熱水器"> 熱水器</label>
+  <label><input type="checkbox" class="equip" value="洗衣機"> 洗衣機</label>
+
+  <label><input type="checkbox" class="equip" value="餐桌"> 餐桌</label>
+  <label><input type="checkbox" class="equip" value="餐桌椅"> 餐桌椅</label>
+  <label><input type="checkbox" class="equip" value="電視櫃"> 電視櫃</label>
+  <label><input type="checkbox" class="equip" value="茶几"> 茶几</label>
+  <label><input type="checkbox" class="equip" value="床頭組"> 床頭組</label>
+  <label><input type="checkbox" class="equip" value="衣櫃"> 衣櫃</label>
+  <label><input type="checkbox" class="equip" value="置物櫃"> 置物櫃</label>
+
+  <label>其他（可輸入）
+    <input id="equipOther" placeholder="例如：除濕機、電風扇">
+  </label>
+</div>
+
+<!-- 結果 -->
+<div class="card">
+  <div class="card-title">✨ 產生結果</div>
+  <button class="primary" onclick="generate()">產生貼文</button>
+  <button onclick="copyOutput()">複製貼文</button>
+
+  <textarea id="output" placeholder="產生的貼文會顯示在這裡"></textarea>
+</div>
+
+<script>
+function generate() {
+  // 房源類型
+  let rtype = document.querySelector('input[name="rtype"]:checked');
+  rtype = rtype ? rtype.value : "";
+
+  let rMsg = "";
+  if (rtype === "社會住宅") {
+    rMsg = "⚠️配合辦理社宅所需之相關文件（戶籍謄本）(免仲介費)";
+  }
+  if (rtype === "一般出租") {
+    rMsg = "仲介出租，成交時收取 50% 服務費";
+  }
+
+  const location = document.getElementById("location").value.trim();
+  const rent = document.getElementById("rent").value.trim();
+  const fee = document.getElementById("fee").value.trim();
+  const floor = document.getElementById("floor").value.trim();
+  const type = document.getElementById("type").value.trim();
+  const electric = document.getElementById("electric").value.trim();
+  const pet = document.getElementById("pet").value.trim();
+  const parking = document.getElementById("parking").value.trim();
+
+  const blocks = [];
+
+  // 類型與說明（各自一行）
+  if (rtype) blocks.push(`🏷 房源類型：${rtype}`);
+  if (rMsg) blocks.push(rMsg);
+
+  // 📍 地點（同一行）
+  if (location) {
+    blocks.push(`📍 地點 ${location}`);
+  }
+
+  // 💰 租金＆管理費（同一行）
+  if (rent || fee) {
+    const parts = [];
+    if (rent) parts.push(`租金：${rent}`);
+    if (fee) parts.push(`管理費：${fee}`);
+    blocks.push(`💰 租金＆管理費 ${parts.join("、")}`);
+  }
+
+  // 🏢 樓層＆類型（同一行）
+  if (floor || type) {
+    const parts = [];
+    if (floor) parts.push(`樓層：${floor}`);
+    if (type) parts.push(`類型：${type}`);
+    blocks.push(`🏢 樓層＆類型 ${parts.join("、")}`);
+  }
+
+  // 🔌 電費（同一行）
+  if (electric) {
+    blocks.push(`🔌 電費 ${electric}`);
+  }
+
+  // 🐾 寵物（維持一行）
+  if (pet) {
+    blocks.push(`🐾 寵物 ${pet}`);
+  }
+
+  // 🚗 車位（維持一行）
+  if (parking) {
+    blocks.push(`🚗 車位 ${parking}`);
+  }
+
+  // 🛋 設備（同一行，逗號分隔）
+  let equipList = [];
+  document.querySelectorAll('.equip:checked').forEach(cb => {
+    equipList.push(cb.value);
+  });
+  const eo = document.getElementById("equipOther").value.trim();
+  if (eo) equipList.push(eo);
+
+  if (equipList.length > 0) {
+    blocks.push(`🛋 設備 ${equipList.join("、")}`);
+  }
+
+  // 固定
+  blocks.push(`(以上資訊7天內有效，若出租則相關資訊無效)`);
+
+  blocks.push(
+`📞 聯絡方式
+曾小姐
+電話：0978980319
+LINE：gn820319
+不動產經紀人證號：（109）中市經紀第01888號`
+  );
+
+  document.getElementById("output").value = blocks.join("\n");
+}
+
+function copyOutput() {
+  const out = document.getElementById("output");
+  out.select();
+  document.execCommand("copy");
+  alert("已複製，可貼到 FB！");
+}
+</script>
+
+</body>
+</html>
+
